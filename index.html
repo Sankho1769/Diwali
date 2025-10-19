@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Diwali! Festival of Lights</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Lobster&display=swap" rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        /* Custom styles and animations */
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden; /* Prevent horizontal scroll */
+        }
+        .font-lobster {
+            font-family: 'Lobster', cursive;
+        }
+        /* Background gradient */
+        .diwali-gradient {
+            background: linear-gradient(135deg, #4a044e, #2b0b3d, #1e1b4b);
+        }
+        
+        /* Keyframes for the floating lights animation */
+        @keyframes float {
+            0% { transform: translateY(0) scale(1); opacity: 1; }
+            50% { opacity: 0.8; }
+            100% { transform: translateY(-100vh) scale(0.5); opacity: 0; }
+        }
+
+        .floating-light {
+            position: absolute;
+            bottom: -50px;
+            width: 15px;
+            height: 15px;
+            background-color: #fef08a;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #fef08a, 0 0 20px #fef08a, 0 0 30px #f59e0b;
+            animation: float linear infinite;
+        }
+
+        /* Sparkler effect animation */
+        @keyframes sparkle-animation {
+            0% {
+                transform: scale(0);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(1.5);
+                opacity: 0;
+            }
+        }
+
+        .sparkle {
+            position: absolute;
+            background: radial-gradient(circle, #fff 0%, #ffda77 40%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: sparkle-animation 0.6s forwards;
+            width: 50px;
+            height: 50px;
+        }
+        
+        .card-hover-effect {
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+        }
+        .card-hover-effect:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(245, 158, 11, 0.2), 0 10px 10px -5px rgba(245, 158, 11, 0.1);
+        }
+
+        /* Rocket and Fireworks animation */
+        .firework-rocket {
+            position: absolute;
+            width: 4px;
+            height: 40px;
+            background: linear-gradient(to top, #fef08a, rgba(255, 255, 255, 0));
+            border-radius: 2px;
+            bottom: 0;
+            pointer-events: none;
+            animation: rocket-rise ease-in forwards;
+            box-shadow: 0 0 10px #fff;
+            z-index: 100;
+        }
+
+        @keyframes rocket-rise {
+            0% {
+                transform: translateY(0);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(calc(-100vh + var(--end-y, 200px)));
+                opacity: 0.5;
+            }
+        }
+
+        .firework-particle {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            pointer-events: none;
+            animation: firework-explode 1.2s ease-out forwards;
+            z-index: 100;
+        }
+
+        @keyframes firework-explode {
+            0% {
+                transform: translate(0, 0) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(var(--x), var(--y)) scale(0);
+                opacity: 0.2;
+            }
+        }
+        
+        .firework-cracker {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            background: white;
+            border-radius: 50%;
+            pointer-events: none;
+            opacity: 0;
+            box-shadow: 0 0 10px white, 0 0 20px white;
+            animation: cracker-flash 0.4s ease-out;
+            animation-delay: var(--delay);
+            z-index: 101;
+        }
+
+        @keyframes cracker-flash {
+            0% { opacity: 1; transform: scale(1.5); }
+            50% { opacity: 0.5; transform: scale(0.5); }
+            100% { opacity: 0; transform: scale(1); }
+        }
+        
+        /* Pulse animation for active fireworks button */
+        @keyframes pulse {
+          50% {
+            box-shadow: 0 0 0 1rem rgba(245, 158, 11, 0);
+          }
+        }
+        .pulse-active {
+          animation: pulse 1.5s infinite;
+          box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.7);
+        }
+    </style>
+</head>
+<body class="diwali-gradient text-gray-200">
+
+    <!-- Floating lights container -->
+    <div id="floating-lights-container" class="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none z-0"></div>
+
+    <!-- Main Content -->
+    <div class="relative z-10">
+        
+        <!-- Header -->
+        <header class="text-center py-16 px-4">
+            <img src="image.png" alt="Diya Icon" class="mx-auto rounded-full border-4 border-amber-400 shadow-lg mb-4"
+                 onerror="this.onerror=null;this.src='https://placehold.co/150x150/f59e0b/ffffff?text=🪔';">
+            <h1 class="font-lobster text-5xl md:text-7xl text-amber-300 drop-shadow-[0_2px_2px_rgba(0,0,0,0.5)]">Happy Diwali to someone who makes everything feel special.</h1>
+            <p class="text-xl md:text-2xl text-gray-300 mt-2">All my joy and wishes to you on this Festival of Lights.</p>
+        </header>
+
+        <main class="container mx-auto px-4 pb-16">
+
+            <!-- A Personal Wish -->
+            <section id="wish" class="bg-pink-900/30 backdrop-blur-md rounded-2xl p-6 md:p-10 text-center mb-6 shadow-xl border border-pink-500/30">
+                <h2 class="text-3xl md:text-4xl font-bold text-pink-300 mb-4">A Special Wish For You</h2>
+                <p class="text-lg text-gray-300 max-w-3xl mx-auto">
+                    On this beautiful festival of lights, I wanted to send a special wish just for you. May your life be filled with the same warmth, brightness, and joy that you bring into the world. You make every day feel like a celebration. Wishing you endless happiness and prosperity.
+                </p>
+            </section>
+            
+            
+            <!-- Diwali Traditions Section -->
+            <section id="traditions" class="mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-center text-amber-400 mb-8">You Are My Diwali</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Card 1: Diyas -->
+                    <div class="bg-slate-800/50 backdrop-blur-md rounded-2xl p-6 text-center card-hover-effect border border-amber-500/20">
+                        <i class="fas fa-fire-alt text-5xl text-amber-500 mb-4"></i>
+                        <h3 class="text-2xl font-bold text-white mb-2">The Diya's Glow</h3>
+                        <p class="text-gray-400">Like a diya, your charm lights up the world, chasing away any darkness and filling the life with warmth.</p>
+                    </div>
+                    <!-- Card 2: Rangoli -->
+                    <div class="bg-slate-800/50 backdrop-blur-md rounded-2xl p-6 text-center card-hover-effect border border-amber-500/20">
+                        <i class="fas fa-palette text-5xl text-pink-400 mb-4"></i>
+                        <h3 class="text-2xl font-bold text-white mb-2">The Rangoli's Art</h3>
+                        <p class="text-gray-400">Your aesthetic is like a beautiful rangoli, a masterpiece of colors and grace that makes the world vibrant.</p>
+                    </div>
+                    <!-- Card 3: Sweets -->
+                    <div class="bg-slate-800/50 backdrop-blur-md rounded-2xl p-6 text-center card-hover-effect border border-amber-500/20">
+                        <i class="fas fa-cookie-bite text-5xl text-yellow-200 mb-4"></i>
+                        <h3 class="text-2xl font-bold text-white mb-2">The Sweetest Mithai</h3>
+                        <p class="text-gray-400">No sweet could ever match you — your kindness makes every moment feel like a delicacy.</p>
+                    </div>
+                     <!-- Card 4: Fireworks -->
+                    <div class="bg-slate-800/50 backdrop-blur-md rounded-2xl p-6 text-center card-hover-effect border border-amber-500/20">
+                        <i class="fas fa-star text-5xl text-red-400 mb-4"></i>
+                        <h3 class="text-2xl font-bold text-white mb-2">The Fireworks' Sparkle</h3>
+                        <p class="text-gray-400">Your spirit sparkles like fireworks, lighting up every moment with joy, excitement, and celebration</p>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- The Light in My Life Section -->
+            <section id="about" class="bg-slate-800/50 backdrop-blur-md rounded-2xl p-6 md:p-10 text-center mb-12 shadow-xl border border-amber-500/20">
+                <h2 class="text-3xl md:text-4xl font-bold text-amber-400 mb-4">The Light in My Life</h2>
+                <p class="text-lg text-gray-300 max-w-3xl mx-auto">
+                   <p>       Chamak rahi hai Diwali ki har diya yahaan,</p>
+                   <p>       Phir bhi aapki muskaan se roshan hai jahaan.</p>
+                   <p>       Har pal lagta hai kuch khaas aapke saath,   </p>
+                   <p>       Aap ho toh har din lage ek naya tyohar.   </p>
+            </section>
+
+            <!-- A Gallery of Wishes -->
+            <section id="gallery">
+                <h2 class="text-3xl md:text-4xl font-bold text-center text-amber-400 mb-8">A Gallery of My Wishes For You</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Wish 1 -->
+                    <div class="bg-slate-800/50 backdrop-blur-md rounded-2xl p-6 flex items-center space-x-4 card-hover-effect border border-amber-500/20">
+                        <i class="fas fa-laugh-beam text-4xl text-yellow-300"></i>
+                        <div>
+                            <h3 class="text-xl font-bold text-white">Endless Joy</h3>
+                            <p class="text-gray-400">A wish that your laughter rings brighter than any firework, filling your world with happiness.</p>
+                        </div>
+                    </div>
+                    <!-- Wish 2 -->
+                    <div class="bg-slate-800/50 backdrop-blur-md rounded-2xl p-6 flex items-center space-x-4 card-hover-effect border border-amber-500/20">
+                        <i class="fas fa-peace text-4xl text-blue-300"></i>
+                        <div>
+                            <h3 class="text-xl font-bold text-white">Deep Serenity</h3>
+                            <p class="text-gray-400">A wish for your heart to be as calm and serene as a diya's flame in a gentle breeze.</p>
+                        </div>
+                    </div>
+                    <!-- Wish 3 -->
+                    <div class="bg-slate-800/50 backdrop-blur-md rounded-2xl p-6 flex items-center space-x-4 card-hover-effect border border-amber-500/20">
+                        <i class="fas fa-heart text-4xl text-red-400"></i>
+                        <div>
+                            <h3 class="text-xl font-bold text-white">Lasting Love</h3>
+                            <p class="text-gray-400">A wish that your journey is as sweet as mithai.</p>
+                        </div>
+                    </div>
+                    <!-- Wish 4 -->
+                     <div class="bg-slate-800/50 backdrop-blur-md rounded-2xl p-6 flex items-center space-x-4 card-hover-effect border border-amber-500/20">
+                        <i class="fas fa-gem text-4xl text-purple-300"></i>
+                        <div>
+                            <h3 class="text-xl font-bold text-white">A Beautiful Life</h3>
+                            <p class="text-gray-400">A wish that your life twill be as colorful and intricate as any rangoli.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+        
+
+
+    <!-- Fireworks Button -->
+    <button id="fireworks-btn" title="Launch Fireworks!" class="fixed bottom-8 right-8 w-16 h-16 bg-amber-500 rounded-full text-white text-3xl shadow-lg flex items-center justify-center hover:bg-amber-600 transition-transform duration-300 z-50 hover:scale-110 active:scale-95">
+        <i class="fas fa-rocket"></i>
+    </button>
+
+            
+            <!-- Send a Wish Section -->
+            <section id="send-wish" class="bg-slate-800/50 backdrop-blur-md rounded-2xl p-6 md:p-10 text-center mb-12 shadow-xl border border-amber-500/20">
+                <h2 class="text-3xl md:text-4xl font-bold text-amber-400 mb-4">Make a wish. Please 🙂</h2>
+                <p class="text-gray-300 max-w-3xl mx-auto mb-6">
+                    Ask for anything your heart desires. Write your heartfelt wish below. I would be honored to receive your special wish.
+                </p>
+                <button id="wishButton" class="bg-pink-500 text-white font-bold py-3 px-8 rounded-full shadow-lg hover:bg-pink-600 transition-transform duration-300 hover:scale-105">
+                    <i class="fas fa-pen-nib mr-2"></i> Write Your Wish
+                </button>
+            </section>
+
+                    <!-- Footer -->
+        <footer class="text-center py-6 border-t border-amber-500/20 mt-12">
+            <p class="text-gray-400">With all my love, on Diwali and always.</p>
+            <p class="text-gray-500 text-sm">May your life be as colorful and bright as the lights of Diwali.</p>
+        </footer>
+
+    </div>
+
+    
+    <!-- Wish Input Modal -->
+    <div id="wishModal" class="fixed inset-0 bg-black bg-opacity-70 backdrop-blur-sm items-center justify-center z-50" style="display: none;">
+        <div class="bg-slate-800 rounded-2xl p-8 shadow-2xl w-11/12 max-w-lg border border-slate-700">
+            <h2 class="text-2xl font-bold text-amber-300 mb-4">Your Diwali Wish</h2>
+            <textarea id="wishTextArea" rows="5" placeholder="Write your heartfelt wish here..." class="w-full bg-slate-900/50 border border-slate-600 rounded-lg py-3 px-4 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-pink-500 transition-all"></textarea>
+            <p id="wish-error" class="text-red-400 text-sm mt-2 text-left" style="display: none;">Please write a wish first!</p>
+            <div class="mt-6 text-right">
+                <button id="saveWishButton" class="bg-pink-500 text-white font-bold py-2 px-6 rounded-full shadow-lg hover:bg-pink-600 transition-transform duration-300 hover:scale-105">
+                    <i class="fas fa-paper-plane mr-2"></i> Send
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div id="confirmationModal" class="fixed inset-0 bg-black bg-opacity-70 backdrop-blur-sm items-center justify-center z-50" style="display: none;">
+        <div class="bg-green-800/50 border border-green-600 rounded-2xl p-8 shadow-2xl text-center">
+            <i class="fas fa-check-circle text-5xl text-green-400 mb-4"></i>
+            <p class="text-xl text-white">Your wish has been sent!</p>
+        </div>
+    </div>
+
+    <!-- Hidden form for submitting the wish -->
+    <form id="wishForm" method="POST" target="_blank" style="display: none;">
+        <input type="hidden" name="wish" id="hiddenWishInput">
+        <input type="hidden" name="_subject" value="A New Diwali Wish Has Arrived!">
+        <!-- This field redirects the user to a simple "thank you" page after submission in the new tab -->
+        <input type="hidden" name="_next" value="https://formsubmit.co/thanks">
+    </form>
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const lightsContainer = document.getElementById('floating-lights-container');
+            const numberOfLights = 20;
+            
+            // Web Audio API for sound effects
+            const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            let isAudioUnlocked = false;
+
+            // Function to create a crackling sound
+            function playCrackleSound() {
+                if (!isAudioUnlocked || audioCtx.state !== 'running') return;
+                const bufferSize = audioCtx.sampleRate * 0.4; // Shorter sound
+                const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+                const output = buffer.getChannelData(0);
+                for (let i = 0; i < bufferSize; i++) {
+                    output[i] = Math.random() * 2 - 1; // White noise
+                }
+                const source = audioCtx.createBufferSource();
+                source.buffer = buffer;
+                const gainNode = audioCtx.createGain();
+                gainNode.gain.setValueAtTime(1, audioCtx.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3); // Quick decay
+                source.connect(gainNode);
+                gainNode.connect(audioCtx.destination);
+                source.start(0);
+            }
+
+            // Create floating lights
+            for (let i = 0; i < numberOfLights; i++) {
+                const light = document.createElement('div');
+                light.className = 'floating-light';
+                light.style.left = `${Math.random() * 100}vw`;
+                const size = Math.random() * 10 + 5;
+                light.style.width = `${size}px`;
+                light.style.height = `${size}px`;
+                light.style.animationDuration = `${Math.random() * 10 + 10}s`;
+                light.style.animationDelay = `${Math.random() * 15}s`;
+                lightsContainer.appendChild(light);
+            }
+            
+            // Sparkle effect on click
+            document.body.addEventListener('click', (e) => {
+                if (e.target.closest('a, button, img, input, textarea')) return;
+                for(let i = 0; i < 3; i++) {
+                    const sparkle = document.createElement('div');
+                    sparkle.className = 'sparkle';
+                    const offsetX = (Math.random() - 0.5) * 60;
+                    const offsetY = (Math.random() - 0.5) * 60;
+                    sparkle.style.left = `${e.clientX + window.scrollX + offsetX}px`;
+                    sparkle.style.top = `${e.clientY + window.scrollY + offsetY}px`;
+                    document.body.appendChild(sparkle);
+                    setTimeout(() => sparkle.remove(), 600);
+                }
+            });
+
+            // Fireworks button logic
+            const fireworksBtn = document.getElementById('fireworks-btn');
+            const fireworksIcon = fireworksBtn.querySelector('i');
+            let fireworksIntervalId = null;
+
+            fireworksBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                
+                // Unlock audio context on first user interaction
+                if (!isAudioUnlocked && audioCtx.state === 'suspended') {
+                    audioCtx.resume().then(() => {
+                        isAudioUnlocked = true;
+                    });
+                }
+                
+                if (fireworksIntervalId) {
+                    clearInterval(fireworksIntervalId);
+                    fireworksIntervalId = null;
+                    fireworksIcon.className = 'fas fa-rocket';
+                    fireworksBtn.title = 'Start Fireworks';
+                    fireworksBtn.classList.remove('pulse-active');
+                } else {
+                    launchFireworks();
+                    fireworksIntervalId = setInterval(launchFireworks, 800); 
+                    fireworksIcon.className = 'fas fa-pause';
+                    fireworksBtn.title = 'Pause Fireworks';
+                    fireworksBtn.classList.add('pulse-active');
+                }
+            });
+
+            function createExplosion(x, y) {
+                playCrackleSound(); // Play sound on explosion
+                const colors = ['#fef08a', '#f59e0b', '#ec4899', '#8b5cf6', '#ef4444'];
+                const numParticles = 100;
+
+                for (let i = 0; i < numParticles; i++) {
+                    // Add crackling sparks
+                    if (Math.random() < 0.2) {
+                         const cracker = document.createElement('div');
+                         cracker.className = 'firework-cracker';
+                         document.body.appendChild(cracker);
+                         const crackerX = x + (Math.random() - 0.5) * 60;
+                         const crackerY = y + (Math.random() - 0.5) * 60;
+                         cracker.style.left = `${crackerX}px`;
+                         cracker.style.top = `${crackerY}px`;
+                         cracker.style.setProperty('--delay', `${Math.random() * 0.3}s`);
+                         setTimeout(() => cracker.remove(), 500);
+                         continue;
+                    }
+
+                    // Normal particles
+                    const particle = document.createElement('div');
+                    particle.className = 'firework-particle';
+                    document.body.appendChild(particle);
+
+                    const color = colors[Math.floor(Math.random() * colors.length)];
+                    particle.style.backgroundColor = color;
+                    particle.style.boxShadow = `0 0 8px ${color}`;
+                    particle.style.left = `${x}px`;
+                    particle.style.top = `${y}px`;
+
+                    const angle = Math.random() * 360;
+                    const radius = Math.random() * 250 + 100;
+                    const destX = Math.cos(angle * (Math.PI / 180)) * radius;
+                    const destY = Math.sin(angle * (Math.PI / 180)) * radius;
+                    particle.style.setProperty('--x', `${destX}px`);
+                    particle.style.setProperty('--y', `${destY}px`);
+                    setTimeout(() => particle.remove(), 1200);
+                }
+            }
+            
+            function launchFireworks() {
+                const rocket = document.createElement('div');
+                rocket.className = 'firework-rocket';
+                document.body.appendChild(rocket);
+
+                const startX = Math.random() * window.innerWidth;
+                const endY = Math.random() * (window.innerHeight / 2) + 50;
+                const riseDuration = (Math.random() * 1 + 1.2);
+
+                rocket.style.left = `${startX}px`;
+                rocket.style.animationDuration = `${riseDuration}s`;
+                rocket.style.setProperty('--end-y', `${endY}px`);
+
+                setTimeout(() => {
+                    createExplosion(startX, endY);
+                    rocket.remove();
+                }, riseDuration * 1000);
+            }
+
+            // Wish Modal & Form Submission Logic
+            const wishButton = document.getElementById('wishButton');
+            const saveWishButton = document.getElementById('saveWishButton');
+            const wishModal = document.getElementById('wishModal');
+            const confirmationModal = document.getElementById('confirmationModal');
+            const wishTextArea = document.getElementById('wishTextArea');
+            const hiddenWishForm = document.getElementById('wishForm');
+            const hiddenWishInput = document.getElementById('hiddenWishInput');
+            const wishError = document.getElementById('wish-error');
+
+            wishButton.addEventListener('click', () => {
+                wishModal.style.display = 'flex';
+            });
+
+            saveWishButton.addEventListener('click', () => {
+                const wishText = wishTextArea.value.trim();
+                if (wishText) {
+                    // --- Email configuration ---
+                    const yourEmail = "banerjeeshubham00@gmail.com";
+                    
+                    // 1. Configure and populate the hidden form
+                    hiddenWishForm.action = `https://formsubmit.co/${yourEmail}`;
+                    hiddenWishInput.value = wishText;
+
+                    // 2. Submit the form in a new tab
+                    hiddenWishForm.submit();
+                    
+                    // 3. Hide the input modal and show the confirmation message immediately
+                    wishModal.style.display = 'none';
+                    wishTextArea.value = ''; // Clear the text area
+                    confirmationModal.style.display = 'flex';
+
+                    setTimeout(() => {
+                       confirmationModal.style.display = 'none';
+                    }, 4000);
+
+                } else {
+                    // Show an error message instead of an alert
+                    wishError.style.display = 'block';
+                    wishTextArea.classList.add('border-red-500', 'ring-red-500');
+                    setTimeout(() => {
+                        wishError.style.display = 'none';
+                        wishTextArea.classList.remove('border-red-500', 'ring-red-500');
+                    }, 3000);
+                }
+            });
+            
+            window.addEventListener('click', (event) => {
+                if (event.target === wishModal) {
+                    wishModal.style.display = 'none';
+                }
+                if (event.target === confirmationModal) {
+                    confirmationModal.style.display = 'none';
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
+
